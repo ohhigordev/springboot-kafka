@@ -1,5 +1,6 @@
 package io.github.ohhigordev.icompras.pedidos.model;
 
+import io.github.ohhigordev.icompras.pedidos.client.representation.ClientesRepresentation;
 import io.github.ohhigordev.icompras.pedidos.controller.dto.DadosPagamentoDTO;
 import io.github.ohhigordev.icompras.pedidos.model.enums.StatusPedido;
 import jakarta.persistence.*;
@@ -49,6 +50,9 @@ public class Pedidos {
 
     @Transient
     private DadosPagamento dadosPagamento;
+
+    @Transient
+    private ClientesRepresentation dadosCliente;
 
     @OneToMany(mappedBy = "pedido")
     private List<ItemPedido> itens;
