@@ -6,6 +6,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("produtos")
 @RequiredArgsConstructor
@@ -25,6 +27,11 @@ public class ProdutoController {
                 .obterPorCodigo(codigo)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @GetMapping
+    public List<Produto> obterTodos(){
+        return service.obterTodosProdutos();
     }
 
 }

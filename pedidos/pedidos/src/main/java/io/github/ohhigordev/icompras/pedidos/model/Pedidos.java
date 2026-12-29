@@ -54,7 +54,7 @@ public class Pedidos {
     @Transient
     private ClientesRepresentation dadosCliente;
 
-    @OneToMany(mappedBy = "pedido")
+    @OneToMany(mappedBy = "pedidos")
     private List<ItemPedido> itens;
 
 }

@@ -5,6 +5,7 @@ import io.github.cursodsousa.icompras.produtos.repository.ProdutoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -19,6 +20,10 @@ public class ProdutoService {
 
     public Optional<Produto> obterPorCodigo(Long codigo){
         return repository.findById(codigo);
+    }
+
+    public List<Produto> obterTodosProdutos(){
+        return repository.findAll();
     }
 
 }

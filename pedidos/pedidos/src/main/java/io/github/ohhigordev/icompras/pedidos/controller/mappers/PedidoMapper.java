@@ -26,7 +26,7 @@ public interface PedidoMapper {
         pedidos.setTotal(total);
 
         if (pedidos.getItens() != null) {
-            pedidos.getItens().forEach(item -> item.setPedido(pedidos));
+            pedidos.getItens().forEach(item -> item.setPedidos(pedidos));
         }
     }
 

@@ -6,13 +6,12 @@ import io.github.ohhigordev.icompras.pedidos.controller.mappers.PedidoMapper;
 import io.github.ohhigordev.icompras.pedidos.model.ErroResposta;
 import io.github.ohhigordev.icompras.pedidos.model.exception.ItemNaoEncontradoException;
 import io.github.ohhigordev.icompras.pedidos.model.exception.ValidationException;
+import io.github.ohhigordev.icompras.pedidos.publisher.DetalhePedidoMapper;
+import io.github.ohhigordev.icompras.pedidos.publisher.representation.DetalhePedidoRepresentation;
 import io.github.ohhigordev.icompras.pedidos.service.PedidoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("pedidos")
@@ -22,6 +21,7 @@ public class PedidoController {
 
     private final PedidoService service;
     private final PedidoMapper mapper;
+    private final DetalhePedidoMapper detalhePedidoMapper;
 
     @PostMapping
     public ResponseEntity criar(@RequestBody NovoPedidoDTO dto) {
@@ -53,5 +53,16 @@ public class PedidoController {
             );
             return ResponseEntity.badRequest().body(erro);
         }
+    }
+
+    @GetMapping("{codigo}")
+    public ResponseEntity<DetalhePedidoRepresentation> obterDetalhesPedido(
+            @PathVariable("codigo") Long codigo
+    ){
+        return service
+                .carregarDadosCompletosPedido(codigo)
+                .map(detalhePedidoMapper::map)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 }

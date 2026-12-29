@@ -20,7 +20,7 @@ public class ItemPedido {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "codigo_pedido", nullable = false)
-    private Pedidos pedido;
+    private Pedidos pedidos;
 
     @Column(name = "codigo_produto", nullable = false)
     private Long codigoProduto;
